@@ -1,0 +1,12 @@
+flowchart LR
+    A([Mermaid text]) --> B{Valid?}
+    B -->|Yes| C[Layout in QuickJS]
+    C --> D([PNG image])
+    B -->|No| E[Show line and column]
+
+    classDef input fill:#e6f1ff,stroke:#3670c7,color:#143b78
+    classDef output fill:#d4f7e9,stroke:#168367,color:#075442
+    classDef error fill:#fff2eb,stroke:#d86744,color:#883018
+    class A input
+    class D output
+    class E error

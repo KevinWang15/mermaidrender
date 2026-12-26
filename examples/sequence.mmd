@@ -1,0 +1,9 @@
+sequenceDiagram
+    autonumber
+    participant Client as 客户端
+    participant Server as mermaidrender
+    participant Engine as QuickJS
+    Client->>Server: POST /render
+    Server->>Engine: Mermaid source
+    Engine-->>Server: SVG layout
+    Server-->>Client: PNG 图片

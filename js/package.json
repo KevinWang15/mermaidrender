@@ -1,0 +1,10 @@
+{
+  "name": "mermaidrender-vendor",
+  "private": true,
+  "scripts": {
+    "vendor": "node vendor.mjs"
+  },
+  "dependencies": {
+    "mermaid": "13.0.0"
+  }
+}

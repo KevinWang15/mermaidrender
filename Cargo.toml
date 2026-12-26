@@ -1,0 +1,32 @@
+[package]
+name = "mermaidrender"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Render Mermaid diagrams to PNG in a standalone executable"
+license = "MIT"
+repository = "https://github.com/KevinWang15/mermaidrender"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+anyhow = "1"
+resvg = { version = "0.51", default-features = false, features = ["fontdb"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+svgtypes = "0.16"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+clap = { version = "4.5", features = ["derive"] }
+rquickjs = "0.15"
+serde_urlencoded = "0.7"
+tiny_http = "0.12"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[build-dependencies]
+rquickjs = "0.15"

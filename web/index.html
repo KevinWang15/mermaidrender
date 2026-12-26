@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mermaidrender · Mermaid to PNG</title>
+  <meta name="description" content="Edit Mermaid diagrams and download high-resolution PNGs in your browser. The same Rust renderer runs as a standalone CLI and HTTP service.">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></symbol>
+    <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5-11 11"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <header id="playground">
+    <nav class="wrap">
+      <a href="./" class="brand"><img src="./mark.svg" width="33" height="33" alt="">mermaidrender</a>
+      <div class="links">
+        <a href="#playground" class="active">Playground</a>
+        <a href="#fidelity" aria-label="Fidelity Inspector"><span>Fidelity </span>Inspector</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/KevinWang15/mermaidrender#http-service">Docs</a>
+        <a class="github" aria-label="GitHub" href="https://github.com/KevinWang15/mermaidrender">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.24.83 1.24.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.74c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.54.74.54 1.49v2.3c0 .21.15.46.56.38A8 8 0 0 0 8 0Z"/></svg>GitHub
+        </a>
+      </div>
+    </nav>
+    <div class="hero wrap">
+      <div>
+        <h1>Mermaid to <span>PNG</span></h1>
+        <p>Write a diagram, preview it live, and download the PNG. Everything runs in your browser.</p>
+      </div>
+      <svg class="circuit" viewBox="0 0 340 110" aria-hidden="true">
+        <g stroke="#4471c2" fill="none" stroke-width="1.6">
+          <path d="M0 55h49m42 0h47m55 0h19q13 0 13-13V31q0-12 12-12h28m-72 36h19q13 0 13 13v11q0 12 12 12h28"/>
+          <path d="M39 50l6 5-6 5m89-10 6 5-6 5m127-41 6 5-6 5m0 62 6 5-6 5" stroke="#85b4ff"/>
+          <rect x="49" y="35" width="42" height="40" rx="10" fill="#163469" stroke="#6b9fff"/>
+          <path d="m166 26 29 29-29 29-29-29Z" fill="#204c9e" stroke="#8dbbff"/>
+          <rect x="265" y="4" width="69" height="30" rx="15" fill="#123c47" stroke="#53cebd"/>
+          <rect x="265" y="76" width="69" height="30" rx="7" fill="#1a335e" stroke="#649af7"/>
+        </g>
+        <g stroke="#b9d6ff" stroke-linecap="round" stroke-width="2" fill="none"><path d="m65 49-6 6 6 6m10-12 6 6-6 6m-3-14-4 16M285 88h29m-29 6h18"/><path d="m294 19 4 4 8-8" stroke="#5ce7c9"/></g>
+        <circle cx="166" cy="55" r="5" fill="#a5caff" stroke="none"/>
+      </svg>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="workspace" aria-label="Mermaid playground">
+      <div class="source pane">
+        <div class="bar">
+          <h2><svg><use href="#code"/></svg>Source</h2>
+          <div class="tools">
+            <select id="example" aria-label="Load an example"><option value="" disabled selected>Examples</option></select>
+            <input type="file" id="file" accept=".mmd,.mermaid,.txt" hidden>
+            <button id="open" class="icon" title="Open a Mermaid file" aria-label="Open a Mermaid file"><svg><use href="#upload"/></svg></button>
+            <button id="copySource" class="icon" title="Copy source" aria-label="Copy source"><svg><use href="#copy"/></svg></button>
+          </div>
+        </div>
+        <div class="editor">
+          <pre aria-hidden="true" id="lines"></pre>
+          <pre aria-hidden="true" id="syntax"></pre>
+          <textarea id="source" aria-label="Mermaid source" autocapitalize="off" autocomplete="off" spellcheck="false" wrap="off"></textarea>
+        </div>
+      </div>
+      <div class="preview pane">
+        <div class="bar">
+          <h2><svg><use href="#picture"/></svg>Preview</h2>
+          <div class="tools">
+            <span id="status" role="status">Loading WebAssembly…</span>
+            <button id="enlarge" class="icon" title="Expand preview" aria-label="Expand preview" disabled><svg><use href="#expand"/></svg></button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <img id="result" alt="Rendered Mermaid diagram" hidden>
+          <pre id="error" role="alert" hidden></pre>
+        </div>
+        <div class="meta"><span id="details"></span><span id="timing"></span></div>
+      </div>
+      <div class="controls">
+        <div class="options">
+          <label>Theme <select id="theme">
+            <option value="default">Default</option><option value="dark">Dark</option>
+            <option value="forest">Forest</option><option value="neutral">Neutral</option>
+            <option value="classic">Classic</option><option value="classic-dark">Classic dark</option>
+            <option value="neo">Neo</option><option value="neo-dark">Neo dark</option>
+            <option value="redux">Redux</option><option value="redux-color">Redux color</option>
+            <option value="redux-dark">Redux dark</option><option value="redux-dark-color">Redux dark color</option>
+            <option value="base">Base</option>
+          </select></label>
+          <label>Scale <select id="scale"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+          <label>Padding <input type="number" id="padding" value="8" min="0" max="4096" step="1"></label>
+          <label><input type="checkbox" id="transparent"> Transparent</label>
+        </div>
+        <div class="actions">
+          <button id="copyPng" disabled><svg><use href="#copy"/></svg>Copy PNG</button>
+          <button id="save" class="primary" disabled><svg><use href="#download"/></svg>Download PNG</button>
+        </div>
+      </div>
+    </section>
+    <section id="fidelity" aria-labelledby="fidelity-title" data-mode="pair" data-state="busy">
+      <div class="inspector-heading">
+        <div>
+          <h2 id="fidelity-title">Fidelity Inspector</h2>
+          <p>Compare how your browser and the Rust WebAssembly renderer draw the same Mermaid layout.</p>
+        </div>
+        <button id="saveSvg" disabled><svg><use href="#download"/></svg>Download SVG</button>
+      </div>
+      <div class="comparison">
+        <div class="bar">
+          <div class="modes" role="group" aria-label="Comparison mode">
+            <button data-view="pair" aria-pressed="true">Side by side</button>
+            <button data-view="onion" aria-pressed="false">Onion skin</button>
+            <button data-view="diff" aria-pressed="false">Difference</button>
+          </div>
+          <label>Zoom <select id="inspectZoom" aria-label="Comparison zoom">
+            <option value="0">Fit</option>
+            <option value="1">100%</option>
+            <option value="2">200%</option>
+            <option value="4">400%</option>
+          </select></label>
+        </div>
+        <div class="blend">
+          <span class="browser-key">Browser SVG</span>
+          <input id="onion-slider" aria-label="WebAssembly PNG blend" aria-valuetext="50% WebAssembly PNG" type="range" min="0" max="100" value="50">
+          <span class="wasm-key">Wasm PNG <output id="onion-val" for="onion-slider">50%</output></span>
+        </div>
+        <p class="diff-note">Matching pixels are black. Brighter areas show larger color differences.</p>
+        <div class="views">
+          <div>
+            <h3>Browser SVG <small id="svgSize"></small></h3>
+            <div class="viewport" id="leftView" tabindex="0" role="region" aria-label="Browser SVG">
+              <div class="sheet">
+                <div class="layer reference"><img id="browserSvg" alt="Mermaid SVG rendered by the browser"></div>
+                <div class="layer overlay"><img id="overlayPng" alt="WebAssembly PNG overlay"></div>
+              </div>
+            </div>
+          </div>
+          <div class="paired">
+            <h3>WebAssembly PNG <small id="pngSize"></small></h3>
+            <div class="viewport" id="rightView" tabindex="0" role="region" aria-label="WebAssembly PNG">
+              <div class="sheet"><div class="layer"><img id="wasmPng" alt="PNG rendered by Rust and WebAssembly"></div></div>
+            </div>
+          </div>
+          <p id="inspectMessage" role="status">Waiting for the diagram…</p>
+        </div>
+        <div class="meta"><span id="inspectSize"></span><span id="inspectHint"></span></div>
+      </div>
+    </section>
+    <section id="install">
+      <h2>Run it locally</h2>
+      <p>One executable with Mermaid, QuickJS and fonts built in. No browser or Node.js required.</p>
+      <div id="packages">
+        <section>
+          <h3>Linux <small>Static musl · tar.gz</small></h3>
+          <div>
+            <a aria-label="Download Linux x86-64" href="https://github.com/KevinWang15/mermaidrender/releases/latest/download/mermaidrender-linux-x86_64-musl.tar.gz"><svg><use href="#download"/></svg>x86-64</a>
+            <a aria-label="Download Linux ARM64" href="https://github.com/KevinWang15/mermaidrender/releases/latest/download/mermaidrender-linux-arm64-musl.tar.gz"><svg><use href="#download"/></svg>ARM64</a>
+          </div>
+        </section>
+        <section>
+          <h3>macOS <small>tar.gz</small></h3>
+          <div>
+            <a aria-label="Download macOS Apple Silicon" href="https://github.com/KevinWang15/mermaidrender/releases/latest/download/mermaidrender-macos-arm64.tar.gz"><svg><use href="#download"/></svg>Apple Silicon</a>
+            <a aria-label="Download macOS Intel" href="https://github.com/KevinWang15/mermaidrender/releases/latest/download/mermaidrender-macos-x86_64.tar.gz"><svg><use href="#download"/></svg>Intel</a>
+          </div>
+        </section>
+        <section>
+          <h3>Windows <small>Static CRT · zip</small></h3>
+          <div>
+            <a aria-label="Download Windows x86-64" href="https://github.com/KevinWang15/mermaidrender/releases/latest/download/mermaidrender-windows-x86_64.zip"><svg><use href="#download"/></svg>x86-64</a>
+          </div>
+        </section>
+      </div>
+      <div class="releases">
+        <a href="https://github.com/KevinWang15/mermaidrender/releases">All releases <svg><use href="#external"/></svg></a>
+        <a href="https://github.com/KevinWang15/mermaidrender/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums</a>
+      </div>
+      <div class="terminal">
+        <div class="bar">
+          <div class="tools" id="tabs">
+            <button data-mode="install" aria-pressed="true">Cargo install</button>
+            <button data-mode="cli" aria-pressed="false">CLI</button>
+            <button data-mode="http" aria-pressed="false">HTTP server</button>
+          </div>
+          <button id="copyCommand" class="icon" aria-label="Copy command" title="Copy command"><svg><use href="#copy"/></svg></button>
+        </div>
+        <pre id="command"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>mermaidrender · Mermaid 13 + Rust WebAssembly · MIT</span><a href="https://github.com/KevinWang15/mermaidrender/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a><a href="https://github.com/KevinWang15/texrender">texrender <svg><use href="#external"/></svg></a></footer>
+  <dialog id="zoom"><form method="dialog"><button aria-label="Close preview">Close ×</button></form><img alt="Full-size PNG"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

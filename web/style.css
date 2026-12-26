@@ -1,0 +1,246 @@
+:root {
+  color-scheme: light;
+  --ink: #14233d;
+  --muted: #596b83;
+  --line: #dfe5ef;
+  --blue: #2463ea;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #f4f7fb;
+}
+* {box-sizing: border-box}
+body, h1, h2, p, pre {margin: 0}
+.wrap {width: min(1180px, 92%); margin-inline: auto}
+a {color: inherit; text-decoration: none}
+a:hover {text-decoration: underline; text-underline-offset: 4px}
+svg {width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none}
+.symbols {position: absolute; width: 0; height: 0}
+button, input, select, textarea {color: inherit; font: inherit}
+button, select, input[type=number], .github {
+  min-height: 36px; padding: 0 12px; font-size: 14px; font-weight: 500;
+  background: #fff; border: 1px solid #d3dce9; border-radius: 8px;
+}
+button, select, input[type=checkbox] {cursor: pointer}
+button:disabled {opacity: .45; cursor: default}
+button, .github, .brand, .bar, h2, label, .tools, .actions, .links, .controls, .options, nav, footer, .hero, .meta {display: flex; align-items: center; gap: 9px}
+button, .github {justify-content: center; white-space: nowrap}
+button:enabled:hover, select:hover {background: #f3f6fd; border-color: #aec2e4}
+button.primary {background: var(--blue); border-color: var(--blue); color: white; box-shadow: 0 2px 4px #2052c52e}
+button.primary:enabled:hover {background: #1551ce}
+button.icon {padding: 0; width: 34px; min-height: 34px; border-color: transparent; background: transparent; color: var(--muted)}
+:focus-visible {outline: 3px solid #6ea6ff; outline-offset: 2px}
+header {color: white; background: #0d1930; padding-bottom: 96px}
+nav, .hero, .bar, .meta, .controls {justify-content: space-between}
+nav {height: 72px; border-bottom: 1px solid #ffffff1c}
+.brand {font-size: 20px; font-weight: 700; letter-spacing: -.7px}
+.brand:hover {text-decoration: none}
+.links {gap: 30px; font-size: 14px; color: #b1c1dc; font-weight: 500}
+.active, .links a:hover {color: white}
+.github {background: #172845; border-color: #344967; color: white}
+.hero {padding-block: 30px 34px; position: relative}
+h1 {font-size: clamp(34px, 4vw, 52px); line-height: 1.15; letter-spacing: -.045em; font-weight: 700}
+h1 span {color: #75acff}
+.hero p {margin-top: 12px; color: #bfcee7; font-size: 16px}
+.circuit {width: 27%; height: auto; margin-right: 2%; stroke: none}
+.workspace {
+  display: grid; grid-template-columns: 44% 56%; position: relative; margin-top: -96px;
+  background: #fff; border-radius: 15px; overflow: hidden;
+  box-shadow: 0 12px 30px #1325460c, 0 2px 6px #1325460c, 0 0 0 1px #91a4c337;
+}
+.pane {min-width: 0; display: flex; flex-direction: column; --height: clamp(370px, 43vh, 525px)}
+.source {border-right: 1px solid var(--line)}
+.bar {min-height: 60px; padding: 0 18px 0 23px; border-bottom: 1px solid var(--line)}
+h2 {font-size: 16px; font-weight: 600; letter-spacing: -.025em}
+h2 svg {color: var(--blue); width: 20px; height: 20px}
+.tools {gap: 3px}
+#example {margin-right: 6px; min-height: 32px; font-size: 13px; width: 110px}
+.editor {position: relative; height: var(--height); overflow: hidden}
+.editor:focus-within {box-shadow: inset 0 0 0 2px #b5d1fe}
+.editor pre, textarea {
+  font: 14px/1.85 var(--mono); font-variant-ligatures: none; tab-size: 4; margin: 0;
+  white-space: pre; position: absolute; inset: 0; padding: 22px 20px 22px 57px; border: 0;
+}
+.editor pre {overflow: hidden; pointer-events: none; color: #25395c}
+#lines {width: 40px; color: #8c9bb2; padding-inline: 0 3px; text-align: right; user-select: none}
+#syntax {left: 50px; padding-left: 7px}
+textarea {
+  color: transparent; background: transparent; caret-color: #1b2844; resize: none; outline: none;
+  overflow: auto; width: 100%; height: 100%; -webkit-text-fill-color: transparent;
+}
+textarea:focus-visible {outline: none}
+textarea::selection {background: #c5dafa96}
+#syntax .keyword {color: #8543bb}
+#syntax .link {color: #195ed8}
+#syntax .label {color: #077655}
+#syntax .comment {color: #7a8ba2}
+#status {font-size: 13px; color: #65758e; display: flex; align-items: center; gap: 7px; margin-right: 7px}
+#status::before {content: ""; width: 7px; height: 7px; background: #e7a637; border-radius: 50%}
+#status[data-state=ready]::before {background: #11a979}
+#status[data-state=failed]::before {background: #dc413c}
+.stage {
+  display: grid; place-items: center; height: calc(var(--height) - 36px); padding: 18px 24px 4px;
+  grid-template: 100% / 100%; background: #fff;
+}
+.stage.transparent {background-image: radial-gradient(#bcc9d8 1px, transparent 1px); background-size: 13px 13px}
+.stage img {width: 100%; height: 100%; object-fit: contain; min-width: 0; min-height: 0}
+#error {
+  white-space: pre-wrap; overflow-wrap: anywhere; color: #ac312f; font: 14px/1.6 var(--mono);
+  max-height: 100%; overflow: auto; width: 100%; align-self: start; padding-top: 6px;
+}
+.meta {min-height: 36px; font: 12px/1.3 var(--mono); color: var(--muted); padding: 0 22px}
+.controls {grid-column: 1/-1; flex-wrap: wrap; padding: 18px 22px; border-top: 1px solid var(--line); gap: 18px}
+.options {gap: 20px; flex-wrap: wrap}
+label {font-size: 13px; font-weight: 500; color: #415370; gap: 7px}
+select, input[type=number] {color: var(--ink); font-size: 13px; padding-inline: 8px}
+#theme {max-width: 118px}
+#padding {width: 62px}
+#transparent {margin: 0; height: 16px; width: 16px; accent-color: var(--blue)}
+.actions button {min-height: 41px; font-weight: 600; padding-inline: 15px}
+#install {padding: 46px 0}
+#install h2 {font-size: 27px; letter-spacing: -.035em}
+#install p {margin-top: 4px; color: var(--muted)}
+#packages {display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); margin-block: 20px 12px}
+#packages section {background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px}
+h3 {display: flex; align-items: center; justify-content: space-between; font-size: 17px; letter-spacing: -.02em; margin: 0 0 15px}
+h3 small {font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0}
+#packages div, .releases {display: flex; gap: 10px; flex-wrap: wrap}
+#packages a {display: inline-flex; align-items: center; padding: 7px 11px; border-radius: 7px; gap: 6px; font-size: 13px; font-weight: 600; background: #edf4ff; color: #1955c7}
+#packages a:hover {background: #dce9ff; text-decoration: none}
+#packages svg, .releases svg {width: 15px; height: 15px; vertical-align: middle}
+.releases {color: #2455a8; font-size: 13px; gap: 22px}
+.terminal {background: #101d35; border-radius: 12px; margin-top: 22px; color: #d5e6ff; overflow: hidden}
+.terminal .bar {min-height: 52px; border-color: #ffffff24; padding: 0 12px}
+.terminal button {color: #bdcbe3; padding: 0 11px; background: transparent; border: none; min-height: 32px; font-size: 13px}
+.terminal button[aria-pressed=true], .terminal button:hover {background: #273f68; color: white}
+#command {font: 14px/1.7 var(--mono); padding: 20px 24px; overflow: auto; color: #b2e6f8}
+footer {border-top: 1px solid var(--line); padding: 24px 0 35px; font-size: 13px; color: var(--muted); gap: 24px; flex-wrap: wrap}
+footer span {margin-right: auto}
+footer svg {width: 14px; vertical-align: middle}
+dialog {border: 0; padding: 14px; border-radius: 14px; max-width: 96vw; max-height: 95vh; color: var(--ink)}
+dialog::backdrop {background: #061125ba}
+dialog img {display: block; max-width: 100%; max-height: 80vh; object-fit: contain; margin: auto; cursor: zoom-in}
+dialog img.full {max-height: none; max-width: none; cursor: zoom-out}
+dialog form {position: sticky; top: 0; width: fit-content; left: 100%; margin: 0 0 10px auto}
+#toast {position: fixed; z-index: 5; bottom: 26px; left: 50%; transform: translateX(-50%); background: #10264a; color: white; padding: 10px 18px; border-radius: 9px; font-size: 14px; text-align: center}
+@media (max-width: 1050px) {
+  .options {gap: 12px}
+  .controls {padding-inline: 16px}
+  .actions button {padding-inline: 10px}
+  .hero p {max-width: 490px}
+}
+@media (max-width: 950px) {
+  #packages section {padding: 14px}
+  #packages a {padding: 6px 8px}
+  .actions {margin-left: auto}
+  .controls {justify-content: center}
+  .bar {padding-inline: 14px}
+  .pane {--height: 360px}
+}
+@media (max-width: 760px) {
+  #packages {grid-template-columns: 1fr; gap: 9px}
+  h3 {margin-bottom: 8px}
+  #command {white-space: pre-wrap; overflow-wrap: anywhere}
+  .circuit, .links .active, .links a[href*="http-service"] {display: none}
+  .links {gap: 13px}
+  nav {height: 62px}
+  .brand {font-size: 17px; gap: 6px}
+  .brand img {width: 28px; height: 28px}
+  .hero {padding-block: 25px}
+  .hero p {font-size: 14px; margin-top: 8px}
+  .github {padding: 0 9px; min-height: 33px; gap: 5px}
+  .workspace {grid-template-columns: 100%}
+  .bar {min-height: 51px}
+  .source {border: none; border-bottom: 1px solid var(--line); --height: 224px}
+  .editor pre, textarea {padding: 13px 14px 13px 42px; font-size: 13px; line-height: 1.7}
+  #lines {width: 30px}
+  #syntax {left: 35px}
+  .preview {--height: 325px}
+  .stage {padding: 12px 10px 2px}
+  .meta {padding-inline: 14px; font-size: 11px}
+  .controls {padding: 16px; gap: 16px}
+  .options {display: grid; grid-template-columns: 1fr 1fr; width: 100%}
+  .actions {width: 100%}
+  .actions button {flex: 1; font-size: 13px; padding-inline: 6px; gap: 6px}
+  #theme {max-width: 95px}
+  #install {padding: 28px 0}
+  #install h2 {font-size: 23px}
+  #install p {font-size: 14px}
+  #command {font-size: 12px; padding: 14px}
+  .terminal button {font-size: 12px; padding: 0 7px}
+  footer {gap: 12px; padding-top: 15px}
+  footer span {width: 100%}
+}
+@media (max-width: 380px) {
+  .github {font-size: 0; width: 34px; gap: 0; padding: 0}
+  .options {display: flex}
+  .actions, .tools {gap: 1px}
+  .actions {flex-wrap: wrap; gap: 5px}
+  .terminal button {padding-inline: 3px}
+}
+@media (forced-colors: active) {
+  textarea {color: CanvasText; -webkit-text-fill-color: currentColor}
+  #syntax {display: none}
+}
+
+/* Fidelity Inspector */
+#fidelity {margin-top: 40px; scroll-margin-top: 20px; --blend: .5}
+.inspector-heading {display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px}
+.inspector-heading h2 {font-size: 27px; letter-spacing: -.035em}
+.inspector-heading p {margin-top: 4px; color: var(--muted)}
+#saveSvg {font-weight: 600; min-height: 40px}
+.comparison {background: white; border: 1px solid var(--line); border-radius: 14px; overflow: hidden}
+.comparison .bar {padding: 12px 18px; flex-wrap: wrap}
+.modes {display: flex; background: #eff3f9; border-radius: 9px; padding: 3px; gap: 2px}
+.modes button {font-size: 13px; font-weight: 600; color: #50627e; min-height: 32px; border: none; background: transparent; border-radius: 7px}
+.modes button[aria-pressed=true] {background: #fff; color: #1955c7; box-shadow: 0 1px 4px #192b4b22}
+.views {display: grid; grid-template-columns: minmax(0,1fr); position: relative}
+#fidelity[data-mode=pair] .views {grid-template-columns: repeat(2,minmax(0,1fr))}
+.paired {border-left: 1px solid var(--line)}
+.comparison h3, .blend, .diff-note {margin: 0; padding: 11px 20px; background: #f7f9fd; font-size: 13px; color: #415370; border-bottom: 1px solid var(--line)}
+.comparison h3 small {font: 12px var(--mono)}
+.blend, .diff-note {text-align: center; min-height: 44px}
+.blend {display: flex; align-items: center; justify-content: center; gap: 18px; font-weight: 600}
+.browser-key {color: #1d4ed8}
+.wasm-key {color: #c42138}
+#onion-val {display: inline-block; min-width: 36px; text-align: right; font-variant-numeric: tabular-nums}
+#onion-slider {min-width: 0; width: min(38%, 360px); margin: 0; cursor: pointer; accent-color: #7147aa}
+.comparison .meta {border-top: 1px solid var(--line); flex-wrap: wrap; padding: 10px 18px}
+#inspectHint {font: 13px/1.4 Arial, sans-serif}
+.viewport {height: clamp(320px, 50vh, 560px); display: flex; overflow: auto; background: var(--paper)}
+.viewport:focus-visible {outline-offset: -3px}
+.sheet {position: relative; isolation: isolate; flex: none; margin: auto; width: var(--sheet-width); height: var(--sheet-height)}
+.layer {position: absolute; inset: 0; isolation: isolate}
+.layer img {display: block; width: 100%; height: 100%; background: var(--paper); pointer-events: none}
+#inspectMessage {position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--muted)}
+#fidelity[data-state=ready] #inspectMessage,
+#fidelity:not([data-mode=pair]) :is(.paired, .comparison h3),
+#fidelity:not([data-mode=onion]) .blend,
+#fidelity:not([data-mode=diff]) .diff-note,
+#fidelity[data-mode=pair] .overlay {display: none}
+#fidelity:not([data-state=ready]) .views > div {visibility: hidden}
+
+/* Tint each renderer's ink against the same matte. Only the upper layer's
+   opacity changes when blending, without recomputing the diagram. */
+#fidelity[data-mode=onion] .viewport {background: white}
+#fidelity[data-mode=onion] .reference {background: #1644d1}
+#fidelity[data-mode=onion] .overlay {background: #de1631; opacity: var(--blend)}
+#fidelity[data-mode=onion] .layer img {mix-blend-mode: screen; filter: grayscale(1)}
+#fidelity[data-mode=onion].dark-paper .layer img {filter: grayscale(1) invert(1) contrast(1.7)}
+#fidelity[data-mode=diff] .viewport {background: #000}
+#fidelity[data-mode=diff] .overlay {mix-blend-mode: difference}
+@media (max-width: 760px) {
+  .links a[href="#fidelity"] span, .links a[href="#install"] {display: none}
+  #fidelity {margin-top: 28px}
+  .inspector-heading {align-items: flex-start; flex-wrap: wrap}
+  .inspector-heading p {font-size: 14px}
+  .inspector-heading h2 {font-size: 23px}
+  #fidelity[data-mode=pair] .views {grid-template-columns: minmax(0,1fr)}
+  .paired {border-left: 0; border-top: 1px solid var(--line)}
+  .viewport {height: 320px}
+  .comparison .bar, .blend, .comparison .meta {padding: 10px 12px}
+  .modes {flex: 1; min-width: min(100%, 300px)}
+  .modes button {flex: 1; padding-inline: 4px; font-size: 12px}
+  .blend {gap: 8px; font-size: 12px}
+  #onion-slider {flex: 1}
+}

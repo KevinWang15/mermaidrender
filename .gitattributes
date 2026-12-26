@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+assets/mermaid/mermaid.min.js -text -diff linguist-vendored
+assets/mermaid/THIRD_PARTY_NOTICES -text
+assets/mermaid/LICENSE -text
