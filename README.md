@@ -1,16 +1,22 @@
 # mermaidrender
 
-**[Try the live playground](https://kevinwang15.github.io/mermaidrender/)** · [Fidelity Inspector](https://kevinwang15.github.io/mermaidrender/#fidelity) · **[Download binaries](https://github.com/KevinWang15/mermaidrender/releases/latest)** · [CLI](#cli) · [HTTP service](#http-service)
+**Render Mermaid diagrams to PNG with one offline executable.** The binary includes Mermaid and fonts, so it runs on a laptop or in CI without Node.js, a browser or a GPU.
 
-Render Mermaid diagrams to PNG with one executable. It runs offline, with no Node.js, browser, GPU or system fonts required. Use it from the command line, as an HTTP service or as a Rust library.
+**[Try the playground](https://kevinwang15.github.io/mermaidrender/)** · **[Download binaries](https://github.com/KevinWang15/mermaidrender/releases/latest)** · [CLI](#cli) · [HTTP service](#http-service) · [Rust API](#rust-api) · [Fidelity Inspector](#fidelity-inspector)
+
+<a href="https://kevinwang15.github.io/mermaidrender/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/screenshots/playground-mobile.png">
+    <img src="docs/screenshots/playground.png" alt="The playground shows Mermaid source and a deployment flowchart. A build runs unit, API and UI tests before deployment.">
+  </picture>
+</a>
+
+Open [deploy.mmd](examples/deploy.mmd) in the playground, select **3×** and check **Transparent**. Your diagram stays in your browser. Use the same settings in CI to generate a 1764 × 1029 PNG.
 
 ```sh
-mermaidrender 'flowchart LR; A[Source] --> B[Build] --> C[Ship]' -o diagram.png
+mermaidrender -i deploy.mmd --scale 3 \
+  --transparent -o deploy.png
 ```
-
-[![A flowchart showing how Mermaid text becomes a PNG](examples/pipeline.png)](examples/pipeline.mmd)
-
-[Flowchart source](examples/pipeline.mmd) · [Sequence diagram with Chinese labels](examples/sequence.png) · [Sequence source](examples/sequence.mmd)
 
 ## Install
 
@@ -36,12 +42,22 @@ To work from a checkout, run `cargo build --release --locked` and use `target/re
 
 ## CLI
 
+Render a [sequence diagram](examples/sequence.mmd) with English and Chinese labels on a dark background.
+
 ```sh
+mermaidrender -i examples/sequence.mmd --theme dark -o sequence.png
+```
+
+[![A terminal shows the command and its dark PNG, with a client sending a render request to mermaidrender and receiving the result.](docs/screenshots/cli.png)](examples/sequence.png)
+
+The screenshot uses `img2sixel` to preview the [PNG](examples/sequence.png) in the terminal. Only `mermaidrender` is needed to create it.
+
+```sh
+# Pass a diagram directly on the command line.
+mermaidrender 'flowchart LR; A[Source] --> B[Build] --> C[Ship]' -o diagram.png
+
 # Read a file and write a high-resolution PNG.
 mermaidrender -i examples/pipeline.mmd --scale 3 -o pipeline.png
-
-# Use a dark theme.
-mermaidrender -i examples/sequence.mmd --theme dark -o sequence.png
 
 # Pipe UTF-8 text in and raw PNG bytes out.
 printf 'graph TD\n  A --> B\n' | mermaidrender --transparent -o - > graph.png
@@ -65,11 +81,13 @@ Mermaid front matter can override the selected theme. Dark themes get a dark can
 
 ## HTTP service
 
+For a batch of diagrams, start the server once. Each worker keeps its QuickJS instance alive so later requests skip engine startup.
+
 ```sh
 mermaidrender serve --host 127.0.0.1 --port 3000 --workers 2
 ```
 
-Each worker keeps a QuickJS instance alive across requests. `GET /health` returns JSON with the status and configured worker count. `/render` returns `image/png` with an `X-Render-Time-Ms` header. Invalid diagrams return HTTP 400 and a JSON error.
+`GET /health` returns JSON with the status and configured worker count. `/render` returns `image/png` with an `X-Render-Time-Ms` header. Invalid diagrams return HTTP 400 and a JSON error.
 
 ```sh
 # URL-encoded GET
@@ -88,6 +106,8 @@ curl -fsS http://127.0.0.1:3000/render -H 'Content-Type: application/json' \
 The server listens on loopback by default and has no built-in authentication or TLS. Keep it on a trusted network or put it behind an authenticated proxy with request limits.
 
 ## How it works
+
+[![Mermaid text passes validation and goes through QuickJS layout to produce a PNG. Invalid input yields a diagnostic.](examples/pipeline.png)](examples/pipeline.mmd)
 
 This project follows [texrender](https://github.com/KevinWang15/texrender)'s approach of embedding the upstream JavaScript layout engine in Rust and rasterizing its output on the CPU.
 
@@ -116,9 +136,20 @@ fn main() -> anyhow::Result<()> {
 
 ## WebAssembly playground
 
-[Open the playground](https://kevinwang15.github.io/mermaidrender/) to edit a diagram or open a local Mermaid file. Preview, copy or download a PNG. A web worker runs the bundled Mermaid JavaScript in the browser and passes its SVG to the same Rust renderer compiled to WebAssembly. Source text stays on the device.
+[Open the playground](https://kevinwang15.github.io/mermaidrender/) to edit a diagram or open a local Mermaid file. Preview, copy or download a PNG. A web worker runs the bundled Mermaid JavaScript in the browser and passes its SVG to the same Rust renderer compiled to WebAssembly.
 
-The [Fidelity Inspector](https://kevinwang15.github.io/mermaidrender/#fidelity) compares two ways of drawing the same Mermaid layout. The browser draws the SVG directly and Rust renders the PNG through WebAssembly. Both use the same canvas dimensions, padding and theme.
+### Fidelity Inspector
+
+Check how labels and lines will look before you export. The [Fidelity Inspector](https://kevinwang15.github.io/mermaidrender/#fidelity) shows the browser's SVG next to the PNG rendered by Rust. Both use the same Mermaid layout, canvas dimensions, padding and theme.
+
+<a href="https://kevinwang15.github.io/mermaidrender/#fidelity">
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/screenshots/fidelity-inspector-mobile.png">
+    <img src="docs/screenshots/fidelity-inspector.png" alt="Fidelity Inspector compares the browser SVG and WebAssembly PNG of the same colorful Mermaid mind map at matching zoom levels.">
+  </picture>
+</a>
+
+Try the [mind map](examples/mindmap.mmd) with the **Redux color** theme at **2×**. Switch between three views to check the result.
 
 - **Side by side** links zoom and scrolling so you can inspect the same detail in both images.
 - **Onion skin** colors the browser SVG blue and the Wasm PNG red. Drag the slider to blend the layers. Overlapping lines appear purple.
@@ -126,7 +157,9 @@ The [Fidelity Inspector](https://kevinwang15.github.io/mermaidrender/#fidelity) 
 
 Use **Download SVG** in the inspector to save the vector image. Labels remain text and use the viewer's fonts. The CLI and HTTP service export PNG.
 
-To serve the playground locally, run the following commands and open [localhost:8080](http://localhost:8080).
+### Run the playground locally
+
+Run these commands and open [localhost:8080](http://localhost:8080).
 
 ```sh
 rustup target add wasm32-unknown-unknown

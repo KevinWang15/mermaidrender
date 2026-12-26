@@ -1,0 +1,12 @@
+flowchart TD
+  A([Push to main]) --> B[Build]
+  B --> C[Unit tests]
+  B --> D[API tests]
+  B --> E[UI tests]
+  C & D & E --> F([Deploy])
+
+  style A fill:#def,stroke:#47f
+  style C fill:#fce,stroke:#d6b
+  style D fill:#edf,stroke:#87e
+  style E fill:#fed,stroke:#f83
+  style F fill:#dfe,stroke:#1a8
